@@ -13,7 +13,7 @@ Afterword is an experiment in comment triage for writers. It copies the comments
 
 So far it has been tested on the project author's own DEV history: all 494 past comments from others, each labeled by hand for whether it mattered (158 did). A simple rule-based sorter and a small AI model running locally both kept almost every comment that mattered (155 and 157 of 158), but both put more than 40% of all comments in the "review first" group, where sorting that matched the writer's own judgment would put about 22% there, and the model's two extra catches came at the cost of setting about half as many routine comments aside (39 against 79). Even perfect sorting by comment type would leave more than four in ten of the comments that mattered (69 of 158) in the ordinary queue rather than at the top: the type of a comment says only part of how much it matters. These are early numbers on old comments, labeled with hindsight and partly relabeled under a revised guide, with every caveat spelled out in [the evaluation](docs/EVALUATION.md); the [first write-up](docs/benchmarks/2026-10-08-dev-set-evaluation.md) has the earlier figures. The real test runs on new comments as they arrive, with the local model as the assistant under test, the rule-based sorter as the baseline, and both judged against that ceiling.
 
-The article: _link to come._
+The article: [A Word List Tied the Model](https://dev.to/kenwalger/a-word-list-tied-the-model-213o) - Dev.to version
 
 ## Where this is headed
 
