@@ -25,6 +25,7 @@ This file is the index of the public friction log. The entries are in one file p
 | 15: calibration result, Part 1 figures, preregistration drafts | 2026-10-26 | [`session-15.md`](friction-log/session-15.md) | "The calibration pass moved labels up, the reverse of the self-agreement check"; "The oracle collapses a consequential comment"; "The relabel moved the ceiling more than it moved either classifier"; "Part 1's own comments would join `dev`". |
 | 16: pre-seal audit of the seal-path tooling | 2026-10-29 | [`session-16.md`](friction-log/session-16.md) | "Adjudication of the 18 findings" (deep audit `aud_R4f7isAJvl`: `corpus verify` passed tampered and duplicated records, and one U+2028 in a real comment could have crashed it on seal day). |
 | 16b: three pre-seal fixes from the session 16 audit | 2026-10-29 | [`session-16b.md`](friction-log/session-16b.md) | "Every line-splitting call in src/" (six JSONL readers fixed, typed label notes included); "`corpus verify` checks `registered_at`". |
+| 18: the sealed test, scored once | 2026-12-22 | [`session-18.md`](friction-log/session-18.md) | "The score, once"; "`shadow score` computes the miss IDs and throws them away"; "The test set does not look like `dev`"; "The shadow ledger against its commit messages". |
 
 ## Adding a session
 
