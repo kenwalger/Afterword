@@ -264,7 +264,11 @@ def test_scoring_refuses_tampered_outputs_even_after_the_reveal(store, ollama):
         service.shadow_score(store)
 
 
-def test_status_reports_targets_as_met_or_not_never_the_grade_count(store, ollama, capsys):
+def test_status_reports_targets_as_met_or_not_never_the_grade_count(
+    store, ollama, capsys, monkeypatch
+):
+    # The command reads the wall clock; freeze it inside the synthetic accrual period.
+    monkeypatch.setattr(service, "datetime", _FixedDatetime)
     seal(store)
     write_test_labels(store, [make_test_label("4821", 3, WEEK_LATER)])
     st = service.shadow_status(store, now=lambda: WEEK_LATER + timedelta(days=5))

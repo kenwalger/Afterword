@@ -197,6 +197,7 @@ Claims below were added on 2026-10-04 (session 7).
 **Status:** UNTESTED
 
 - 2026-10-04: Added after the C-009 timings (typical week 3.8 minutes, busy week 17.5 minutes, both re-reads) and the author's decision to continue as planned. Measured as a secondary analysis in `EVALUATION.md` (volume split). No evidence yet.
+- 2026-12-22: Indicative only, from the sealed test set, computed after the reveal (`docs/evaluation/2026-12-test-result.md`, "Volume split"; `scripts/shadow_volume_split.py`, which reproduced the registered score's counts first). The registered median is 19 comments from others per week, and the 7.13-week test period gives 2 weeks above it (20 and 43; 59 test comments, 28 graded 2 or 3) and 6 at or below it (51, 32). Collapsed above against at or below: B1 12 of 59 against 4 of 51, B2 9 of 59 against 1 of 51, the oracle 7 of 59 against 5 of 51. Consequential surfaced: B1 27 of 28 and 31 of 32, B2 28 of 28 and 32 of 32. Both conditions set aside a larger share in the busy weeks at the same recall, which is the direction the claim predicts. The claim is neither held nor falsified, though: the busy group is two weeks, one of them a single comment over the median; the intervals overlap; and review time was not measured. The claim text is unchanged.
 
 ---
 

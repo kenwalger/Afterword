@@ -27,7 +27,7 @@ import json
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -58,6 +58,9 @@ class MissList:
     rows: list[dict[str, Any]]
     missed: dict[str, list[str]]
     paired: dict[str, int]
+    # Every scored comment: its tier under B1, B2, and the oracle, and whether
+    # it is consequential. For other post-reveal listings (the volume split).
+    tiers: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
 @contextmanager
@@ -180,7 +183,11 @@ def build(root: Path, recorded: dict[str, Any]) -> MissList:
                 "oracle_tier": oracle_tier[i],
             }
         )
-    return MissList(rows=rows, missed=missed, paired=paired)
+    per_comment = {
+        i: {**{c: tier[c][i] for c in tier}, "consequential": _consequential(labels[i])}
+        for i in sorted(labels)
+    }
+    return MissList(rows=rows, missed=missed, paired=paired, tiers=per_comment)
 
 
 def worksheet(result: MissList, report_name: str) -> str:

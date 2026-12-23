@@ -95,7 +95,17 @@ def test_test_labels_are_drawn_only_for_the_test_set():
     assert draw.ids == ["t1"] and draw.graded == 1
 
 
-def test_the_draw_command_writes_ids_and_a_record_and_prints_counts_only(tmp_path, capsys):
+class _FixedDatetime(datetime):
+    @classmethod
+    def now(cls, tz: Any = None) -> datetime:
+        return NOW
+
+
+def test_the_draw_command_writes_ids_and_a_record_and_prints_counts_only(
+    tmp_path, capsys, monkeypatch
+):
+    # The command reads the wall clock; freeze it at the pool's reference time.
+    monkeypatch.setattr(service, "datetime", _FixedDatetime)
     write(tmp_path, POOL)
     draw, path = service.draw_self_agreement(tmp_path, seed=7, now=lambda: NOW)
     assert path.name == "self-agreement-20261022-s7.txt"

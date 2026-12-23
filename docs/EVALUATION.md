@@ -1,6 +1,8 @@
 # Evaluation Plan
 
-**Version:** 22 (2026-10-26)
+**Version:** 23 (2026-12-22)
+
+v23 (2026-12-22, sessions 18 and 19) points to the registered result, scored once after the reveal: `docs/evaluation/2026-12-test-result.md` (110 test comments, 60 graded 2 or 3, 7.13 weeks). **C-002 held:** B2 meets all five registered thresholds (B1 does too). **C-008 falsified:** B2 does not meaningfully beat B1 by the registered rule. Nothing registered in this document changes.
 
 v22 (2026-10-26, later in session 15) records the author's decisions on the registered thresholds (`docs/proposals/accepted/2026-10-26-registered-thresholds.md`): thresholds are relative to the oracle computed on the test set, the five thresholds and the rule for B2 meaningfully beating B1 are written under "Registered thresholds", and the frozen versions under "Frozen versions", with the application at `0.2.0`. Part 1 is published after the seal and excluded by amendment. They are registered when the preregistration commit seals them. Decided 2026-10-27 (the author): the accrual estimate and the volume-split median (19) from run `20261026T181641Z` are the registered values; the seal-day probe does not replace them.
 

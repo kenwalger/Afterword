@@ -17,8 +17,9 @@ The article: [A Word List Tied the Model](https://dev.to/kenwalger/a-word-list-t
 
 ## Where this is headed
 
-- **Now:** the rules of the real test are written down before any test result exists: what is measured, what counts as success, and every version of the code, model, and labeling guide (the evaluation's "Registered thresholds"). They are sealed with a pushed git commit and the tag `prereg-v1`, and do not change afterwards.
-- **Next, the test period:** comments on posts published after the seal are labeled by hand each week, before any sorter's output for them is seen. Both sorters run in the background, and their outputs are locked away with a published hash until the test ends. Posts about Afterword itself, including the write-ups, are left out of the test.
+- **Result (2026-12-22):** on 110 new comments (60 that mattered), both the local model and the rule-based sorter met every registered threshold, and the model did not meaningfully beat the sorter: [the test result](docs/evaluation/2026-12-test-result.md).
+- **Sealed (2026-11-02):** the rules of the real test were written down before any test result existed: what is measured, what counts as success, and every version of the code, model, and labeling guide (the evaluation's "Registered thresholds"). They are sealed with a pushed git commit and the tag `prereg-v1`, and do not change afterwards.
+- **The test period:** comments on posts published after the seal are labeled by hand each week, before any sorter's output for them is seen. Both sorters run in the background, and their outputs are locked away with a published hash until the test ends. Posts about Afterword itself, including the write-ups, are left out of the test.
 - **When:** the test ends once 100 new comments, at least 20 of them ones that mattered, have been labeled, or 16 weeks after the seal, whichever comes first. At the recent pace of comments that is about five weeks (three to seven in a replay of recent weeks), if the author keeps publishing. The result is published whatever it is.
 
 The stages and what each one needs are in [`docs/ROADMAP.md`](docs/ROADMAP.md).

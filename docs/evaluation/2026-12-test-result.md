@@ -1,6 +1,8 @@
 # The sealed test: result
 
-**Version:** 1 (2026-12-22, session 18)
+**Version:** 2 (2026-12-22, session 19)
+
+v2 records the author's consequential-miss review (section 5) and adds the C-012 volume split, computed after the reveal (section 3). v1 (session 18) was the score.
 
 The registered evaluation of B1 and B2 on the prospective test set, scored once after the reveal (`EVALUATION.md` v22; `PREREGISTRATION.md`, Phase 3). Counts come from `afterword shadow score` (report `reports/eval/shadow-score-20261222T171128Z.json`, git-ignored, SHA-256 `aa6598ff6194b115c908367177554dda55f2e2a760edbc1ca1caed5ff485af6b`) and from the test labels through `afterword.label_records`, counts only. No comment text was read for this report.
 
@@ -133,7 +135,42 @@ The SURFACE comparison (option (c), descriptive): B1 places 9 more consequential
 - **Class agreement with the labels:** B1 33 of 110, B2 43 of 110. B1 called 23 comments `CORRECTION` (none labeled so) and 24 `LIGHTWEIGHT_ACKNOWLEDGMENT` (5 agree). B2 called 29 `CHALLENGE_OR_COUNTEREXAMPLE` (2 agree) and 51 `TECHNICAL_EXTENSION` (24 agree).
 - **Model-set flags (B2):** `REFERENCES_SPECIFIC_CLAIM` set on 58, agreeing with the labels on 0 (2 labeled); `NEEDS_THREAD_CONTEXT` set on 38, agreeing on 18 (24 labeled); `HOSTILE_TONE` 1, agreeing 0. Under `pp-v0.2` none of them raised a tier. B1 sets no judgment flags.
 - **Prospective against retrospective (C-010), test labels:** both grades present on 106; same grade 78; same consequential split 96 (90.6%); consequential only in hindsight 0; consequential only prospectively 10.
-- **Volume split (C-012):** not computed in this session (see section 4).
+- **Volume split (C-012):** see below.
+
+### Volume split (C-012), computed after the reveal
+
+A registered secondary analysis (`EVALUATION.md`, "Secondary measures"): review reduction and consequential recall for test-period weeks above the registered median of **19** comments from others per week (run `20261026T181641Z`), and for weeks at or below it. Weeks run Monday to Sunday, UTC. A week's volume is every live comment from others created in it, whatever its set (the C-009 definition behind the median). Each scored test comment is placed in the week it was created. Computed by `scripts/shadow_volume_split.py` (session 19), which refuses unless the registered score's counts are reproduced exactly; they were. No test-period week was timed, so review time per week is not reported.
+
+| Week of | Comments from others | Test comments scored | Group |
+| --- | --- | --- | --- |
+| 2026-11-02 | 16 | 10 | at or below |
+| 2026-11-09 | 7 | 7 | at or below |
+| 2026-11-16 | 10 | 9 | at or below |
+| 2026-11-23 | 10 | 10 | at or below |
+| 2026-11-30 | 17 | 11 | at or below |
+| 2026-12-07 | 20 | 18 | above |
+| 2026-12-14 | 43 | 41 | above |
+| 2026-12-21 | 4 | 4 | at or below |
+
+The first and last weeks are partial: accrual began 2026-11-02 17:38 UTC, and the last week holds only the comments in the store by the last shadow run (2026-12-21). Weeks are grouped by arrival, not by the week a comment was sealed, so these counts differ from the ledger's.
+
+| | Above the median | At or below |
+| --- | --- | --- |
+| Weeks | 2 | 6 |
+| Test comments (graded 2 or 3) | 59 (28) | 51 (32) |
+| B1 collapsed | 12 of 59 (20.3%; 12.0% to 32.3%) | 4 of 51 (7.8%; 3.1% to 18.5%) |
+| B2 collapsed | 9 of 59 (15.3%; 8.2% to 26.5%) | 1 of 51 (2.0%; 0.3% to 10.3%) |
+| Oracle collapsed | 7 of 59 (11.9%; 5.9% to 22.5%) | 5 of 51 (9.8%; 4.3% to 21.0%) |
+| B1 consequential surfaced | 27 of 28 | 31 of 32 |
+| B2 consequential surfaced | 28 of 28 | 32 of 32 |
+| Oracle consequential surfaced | 28 of 28 | 31 of 32 |
+
+**How to read it.** Both conditions collapse a larger share in the two busy weeks than in the six others, and recall is the same in both groups. But the split is indicative at most:
+
+- The "above" group is **2 weeks**, and one of them (20) is a single comment over the median. If that week had one comment fewer, the busy group would be one week.
+- The test period is 7 weeks (8 calendar weeks touched, two of them partial), so this is a comparison of a couple of weeks against a handful, not of volume levels in general. Weekly composition (which posts were new, and what kind of comments they drew) is mixed in with volume.
+- The intervals overlap for every condition.
+- Review time was not measured, so the claim's "value" is seen only through reduction and recall.
 
 ## 4. Deviations and caveats
 
@@ -144,7 +181,7 @@ From the repository's records (git history, the ledger, the preregistration and 
 3. **Two posts excluded by amendment** (section 2), both before any of their comments was labeled.
 4. **No shadow run in the week of the seal** (2026-11-02 to 2026-11-08). The first run, 2026-11-10, sealed the comments from that week. Labeling began 2026-11-04, so some comments were labeled before their outputs were sealed. Outputs were never shown before the reveal, so this does not affect blinding; it is recorded for completeness.
 5. **Misnumbered shadow commits,** and one ledger entry committed twice on parallel branches then merged (section 7). The ledger holds exactly one entry per week; the messages are not the record.
-6. **Post-reveal code.** `afterword shadow score` computes the IDs of collapsed consequential comments but writes counts only, and nothing computes the paired counts. After the registered score was run and recorded, a script written after the reveal (`scripts/shadow_miss_list.py`, session 18) produced the per-comment listing. It runs the same registered code (`service.shadow_score`) and captures the per-comment records that code builds, over the same sealed tiers and blind labels. It refuses to write anything unless every count equals the recorded report. On the test set every count matched. It is tested on synthetic shadow fixtures, and it changes nothing in the application. Its outputs are the miss list and the paired counts above; it changes no score.
+6. **Post-reveal code.** `afterword shadow score` computes the IDs of collapsed consequential comments but writes counts only, and nothing computes the paired counts. After the registered score was run and recorded, a script written after the reveal (`scripts/shadow_miss_list.py`, session 18) produced the per-comment listing. It runs the same registered code (`service.shadow_score`) and captures the per-comment records that code builds, over the same sealed tiers and blind labels. It refuses to write anything unless every count equals the recorded report. On the test set every count matched. It is tested on synthetic shadow fixtures, and it changes nothing in the application. Its outputs are the miss list and the paired counts above; it changes no score. In session 19 the same pattern gave the C-012 volume split: `scripts/shadow_volume_split.py` uses that listing, joins each scored comment's creation week from the store, and refuses unless the counts match. It is also tested on synthetic data, and it changes no score either.
 7. **The scoring command was checked on `dev` first.** On the 494 labels of the 2026-10-26 evaluation (rebuilt by label time; one comment since purged), `afterword evaluate` reproduced every recorded value for B1, B2 and the oracle under `pp-v0.2` (all five measures, and both post-order splits). `shadow score` uses the same `scoring.score` and `oracle_ceiling` functions. The `dev` set had grown to 544 labels by the seal; those 50 later labels were not part of the recorded values.
 8. **The test set is not like `dev`** (section 2): higher consequential share, few collapsing-class comments, one guide version, labeled at first read. The `dev` expectations in `EVALUATION.md` v22 were computed on a different mix.
 9. **One labeler, one blog.** Every label is the author's.
@@ -152,17 +189,15 @@ From the repository's records (git history, the ledger, the preregistration and 
 
 ## 5. The consequential-miss review
 
-*To be written by the author from the worksheet (`reports/eval/consequential-miss-review.md`, git-ignored), paraphrased (`PRIVACY-AND-BOUNDARIES.md`).*
+Three consequential comments were collapsed by at least one condition:
 
-Three consequential comments were collapsed by at least one condition. Their comment IDs are in the worksheet only, as for every earlier miss list.
-
-| Miss | Label class | Grade | B1 | B2 | Oracle |
+| Comment ID | Label class | Grade | B1 | B2 | Oracle |
 | --- | --- | --- | --- | --- | --- |
-| B1 miss 1 | `CONVERSATIONAL` | 2 | `LIGHTWEIGHT_ACKNOWLEDGMENT`, `COLLAPSED` | `TECHNICAL_EXTENSION`, `QUEUE` | `QUEUE` |
-| B1 miss 2 | `TECHNICAL_EXTENSION` | 3 | `LIGHTWEIGHT_ACKNOWLEDGMENT`, `COLLAPSED` | `TECHNICAL_EXTENSION`, `QUEUE` | `QUEUE` |
-| Oracle miss | `LIGHTWEIGHT_ACKNOWLEDGMENT` | 2 | `CONVERSATIONAL`, `QUEUE` | `TECHNICAL_EXTENSION`, `QUEUE` | `COLLAPSED` |
+| `3o01p` | `CONVERSATIONAL` | 2 | `LIGHTWEIGHT_ACKNOWLEDGMENT`, `COLLAPSED` | `TECHNICAL_EXTENSION`, `QUEUE` | `QUEUE` |
+| `3olde` | `TECHNICAL_EXTENSION` | 3 | `LIGHTWEIGHT_ACKNOWLEDGMENT`, `COLLAPSED` | `TECHNICAL_EXTENSION`, `QUEUE` | `QUEUE` |
+| `3k179` | `LIGHTWEIGHT_ACKNOWLEDGMENT` | 2 | `CONVERSATIONAL`, `QUEUE` | `TECHNICAL_EXTENSION`, `QUEUE` | `COLLAPSED` |
 
-*(Per comment: why it was missed; whether context was unavailable; whether the taxonomy, the model, or the policy was wrong; whether confidence was confused with importance; whether thread or commenter context would have changed the result; whether the miss mattered; whether the label itself looks wrong.)*
+Reviewed 2026-12-22 by reading each comment on DEV. All three were low-stakes: none called for a reply or any action beyond what a collapsed comment would get. B1's two misses (`3o01p`, `3olde`) therefore cost nothing in this test; the oracle's miss (`3k179`) reflects a labeling tension (acknowledgment class, grade 2), not a missed issue.
 
 ## 6. What the result does and does not establish
 
